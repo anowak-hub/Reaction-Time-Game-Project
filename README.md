@@ -68,6 +68,10 @@ A mechatronics project that tests and compares player reaction times. The LCD ex
 - [x] **Buzzer feedback on pin 7**
 - [x] **Randomized delay** before the LED or buzzer turns on (`random(3000, 10000)`)
 - [x] Reaction time measurement (`millis()`)
+- [x] False-start detection
+- [x] Two-player winner logic
+- [x] Best time tracking and five-round average
+- [x] Full end-to-end game run
 
 ### Issues Found and Fixed
 
@@ -79,13 +83,6 @@ A mechatronics project that tests and compares player reaction times. The LCD ex
 | Pressing a button after a signal looped back to the "Ready" message instead of recording a time | Button values were read once at the top of `loop()` and never refreshed inside the game block | Re-read the buttons continuously after the signal turns on |
 | Game never started | The start condition required both buttons to be pressed within the same 20 ms loop pass | Track each player's ready state with `p1Ready` / `p2Ready` flags |
 | Reaction time displayed as garbage text | `"Player 1: " + reaction_time` adds a number to a string pointer in C++ | Print the label and the number with separate `lcd.print()` calls |
-
-### Still To Test
-
-- [ ] False-start detection
-- [ ] Two-player winner logic
-- [ ] Best time tracking and five-round average
-- [ ] Full end-to-end game run
 
 ## Repository Contents
 
